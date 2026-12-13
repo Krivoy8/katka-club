@@ -930,13 +930,14 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
 }
 .footer__map iframe {
   width: 100%; height: 100%; border: 0; display: block;
-  filter: grayscale(1) invert(0.93) contrast(0.95) brightness(1.02);
+  filter: invert(1) hue-rotate(180deg) saturate(0.6) contrast(1.1) brightness(1.22);
 }
 .footer__map::after {
   content: "";
   position: absolute; inset: 0;
   pointer-events: none;
   box-shadow: inset 0 0 0 1px var(--line-strong);
+  background: radial-gradient(130% 130% at 50% 45%, rgba(12,12,13,0) 42%, rgba(12,12,13,0.5) 100%);
 }
 /* Метка клуба поверх карты */
 .footer__pin {
