@@ -335,7 +335,7 @@ body.loaded .anim { opacity: 1; transform: none; }
   z-index: 0;
   background:
     url("https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=2400&q=80&auto=format&fit=crop") 50% 45% / cover no-repeat,
-    radial-gradient(120% 90% at 50% 40%, #202124 0%, #0c0c0d 72%);
+    radial-gradient(120% 90% at 50% 42%, #2a2b30 0%, #16171a 52%, #0b0b0c 100%);
   filter: grayscale(0.78) contrast(1.06) brightness(0.66);
   transform: scale(calc(1.14 - var(--open) * 0.14));
   clip-path: circle(calc(var(--open) * 74vmax) at 50% 52%);
@@ -954,6 +954,15 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
 .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Адаптив ---------- */
+@media (max-width: 1140px) {
+  .live { display: none; }
+  .nav { gap: 24px; }
+}
+@media (max-width: 1000px) {
+  .brand small { display: none; }
+  .nav { gap: 18px; }
+  .nav a { font-size: 13px; }
+}
 @media (max-width: 1080px) {
   .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
