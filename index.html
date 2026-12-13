@@ -60,43 +60,53 @@
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero wrap">
-    <div class="hero__kicker anim" style="--d:.06s">
-      <span class="label">Киселёвск · ул. 1 Мая, 9/2</span>
-      <span class="label">10:00–02:00</span>
-      <span class="label accent">● 10 ПК · 2 × PS5</span>
+  <!-- HERO: пиннинг-сцена со словом КАТКА и 3D-объектами -->
+  <section class="hero">
+    <div class="hero__stage" id="stage">
+      <div class="hero__pin">
+        <canvas class="hero__gl" id="gl" aria-hidden="true"></canvas>
+        <div class="hero__kicker anim" style="--d:.06s">
+          <span class="label">Киселёвск · ул. 1 Мая, 9/2</span>
+          <span class="label">10:00–02:00</span>
+          <span class="label accent">● 10 ПК · 2 × PS5</span>
+        </div>
+        <div class="hero__center">
+          <h1 class="hero__word anim" style="--d:.14s" aria-label="КАТКА: твои правила"><span class="w">К</span><span class="w">А</span><span class="w">Т</span><span class="w">К</span><span class="w">А</span></h1>
+          <span class="hero__sub anim" style="--d:.3s">твои правила</span>
+        </div>
+        <div class="hero__hint anim" style="--d:.5s"><span class="label">скролль</span><i></i></div>
+      </div>
     </div>
-    <div class="hero__grid">
-      <div>
-        <h1 class="anim" style="--d:.14s">Катка<span class="thin">твои правила</span></h1>
-        <div class="hero__lead anim" style="--d:.26s">
+
+    <div class="wrap hero__lower">
+      <div class="hero__grid">
+        <div class="hero__lead anim" style="--d:.1s">
           <p><strong>10 мощных игровых ПК</strong> с идеальной периферией и удобными креслами — под компании, пары и соло-игроков.</p>
           <p>Две PlayStation 5 (одна — в VIP-зоне), lounge с диванами, холодные напитки и свежая выпечка. Большое помещение и свежий ремонт.</p>
         </div>
+        <aside class="hero__side anim" style="--d:.18s">
+          <div class="hero__stats">
+            <div class="stat"><span class="n">10</span><span class="t">игровых ПК в зале</span></div>
+            <div class="stat"><span class="n">2</span><span class="t">PlayStation 5, одна в VIP</span></div>
+            <div class="stat"><span class="n">16</span><span class="t">часов работы в сутки</span></div>
+            <div class="stat"><span class="n">2+1</span><span class="t">акция до 17:00</span></div>
+          </div>
+        </aside>
       </div>
-      <aside class="hero__side anim" style="--d:.34s">
-        <div class="hero__stats">
-          <div class="stat"><span class="n">10</span><span class="t">игровых ПК в зале</span></div>
-          <div class="stat"><span class="n">2</span><span class="t">PlayStation 5, одна в VIP</span></div>
-          <div class="stat"><span class="n">16</span><span class="t">часов работы в сутки</span></div>
-          <div class="stat"><span class="n">2+1</span><span class="t">акция до 17:00</span></div>
+
+      <figure class="hero__media anim" style="--d:.26s">
+        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=2000&q=80&auto=format&fit=crop" alt="Игровой зал клуба КАТКА" loading="eager">
+        <figcaption class="cap">
+          <span class="big">Главный зал.<br>10 игровых мест</span>
+          <span class="mono" style="color:var(--muted)">Киселёвск, ул. 1 Мая, 9/2</span>
+        </figcaption>
+      </figure>
+
+      <div class="ticker anim" style="--d:.34s" aria-hidden="true">
+        <div class="ticker__track">
+          <span>10 игровых ПК <b>◆</b> 2 × PlayStation 5 <b>◆</b> VIP-зона <b>◆</b> GTA 6 <b>◆</b> FC 25 <b>◆</b> UFC <b>◆</b> Акция «2+1» до 17:00 <b>◆</b> Выпечка и напитки <b>◆</b> 10:00–02:00 <b>◆</b></span>
+          <span>10 игровых ПК <b>◆</b> 2 × PlayStation 5 <b>◆</b> VIP-зона <b>◆</b> GTA 6 <b>◆</b> FC 25 <b>◆</b> UFC <b>◆</b> Акция «2+1» до 17:00 <b>◆</b> Выпечка и напитки <b>◆</b> 10:00–02:00 <b>◆</b></span>
         </div>
-      </aside>
-    </div>
-
-    <figure class="hero__media anim" style="--d:.46s">
-      <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=2000&q=80&auto=format&fit=crop" alt="Игровой зал клуба КАТКА" loading="eager">
-      <figcaption class="cap">
-        <span class="big">Главный зал.<br>10 игровых мест</span>
-        <span class="mono" style="color:var(--muted)">Киселёвск, ул. 1 Мая, 9/2</span>
-      </figcaption>
-    </figure>
-
-    <div class="ticker anim" style="--d:.56s" aria-hidden="true">
-      <div class="ticker__track">
-        <span>10 игровых ПК <b>◆</b> 2 × PlayStation 5 <b>◆</b> VIP-зона <b>◆</b> GTA 6 <b>◆</b> FC 25 <b>◆</b> UFC <b>◆</b> Акция «2+1» до 17:00 <b>◆</b> Выпечка и напитки <b>◆</b> 10:00–02:00 <b>◆</b></span>
-        <span>10 игровых ПК <b>◆</b> 2 × PlayStation 5 <b>◆</b> VIP-зона <b>◆</b> GTA 6 <b>◆</b> FC 25 <b>◆</b> UFC <b>◆</b> Акция «2+1» до 17:00 <b>◆</b> Выпечка и напитки <b>◆</b> 10:00–02:00 <b>◆</b></span>
       </div>
     </div>
   </section>
@@ -425,6 +435,9 @@
 
 <div id="preview" aria-hidden="true"><img alt=""></div>
 
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
 <script src="script.js"></script>
+<script src="scene.js"></script>
 </body>
 </html>

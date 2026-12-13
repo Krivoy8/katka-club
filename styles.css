@@ -305,47 +305,110 @@ body.loaded .anim { opacity: 1; transform: none; }
 .burger span::before { top: -6px; }
 .burger span::after { top: 6px; }
 
-/* ---------- HERO ---------- */
-.hero {
-  padding-top: 150px;
-  padding-bottom: 70px;
-  position: relative;
+/* ---------- HERO: пиннинг-сцена ---------- */
+.hero { position: relative; }
+.hero__stage { position: relative; height: 250vh; }
+.hero__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 92px var(--pad-x) 30px;
   overflow: hidden;
 }
+.hero__gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+.hero__kicker {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 22px;
+  align-items: center;
+}
+.hero__center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.hero__word {
+  display: flex;
+  justify-content: center;
+  font-size: clamp(88px, 18vw, 300px);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0;
+}
+.hero__word .w { display: inline-block; will-change: transform; }
+.hero__sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(11px, 1.3vw, 15px);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-left: 0.42em;
+}
+.hero__hint {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.hero__hint i {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(var(--accent), transparent);
+  transform-origin: top;
+  animation: hintLine 2.2s var(--ease) infinite;
+}
+@keyframes hintLine {
+  0% { transform: scaleY(0); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* Откат без WebGL: не тянем 250vh пустотой */
+html.no-gl .hero__gl { display: none; }
+html.no-gl .hero__stage { height: auto; }
+html.no-gl .hero__pin {
+  position: relative;
+  height: auto;
+  min-height: 76vh;
+  justify-content: center;
+  gap: 34px;
+  padding: 120px var(--pad-x) 54px;
+}
+html.no-gl .hero__hint { display: none; }
+
+.hero__lower { padding-top: clamp(64px, 9vw, 130px); }
 .hero__grid {
   display: grid;
   grid-template-columns: 1fr minmax(280px, 38%);
   gap: clamp(28px, 5vw, 70px);
   align-items: end;
 }
-.hero__kicker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  align-items: center;
-  margin-bottom: 30px;
-}
-.hero h1 {
-  font-size: clamp(72px, 15.5vw, 248px);
-  line-height: 0.86;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-.hero h1 .thin {
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 400;
-  font-size: 0.19em;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 0.4em;
-  color: var(--accent);
-  transform: translateY(-0.5em);
-}
 .hero__lead {
-  margin-top: 34px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 26px 46px;
@@ -800,6 +863,21 @@ body.loaded .anim { opacity: 1; transform: none; }
   .rig__head, .rig__row { grid-template-columns: 1.2fr 2fr 1fr; }
   .rig__cell--sm { display: none; }
 }
+@media (max-width: 900px) {
+  .hero__stage { height: auto; }
+  .hero__pin {
+    position: relative;
+    height: auto;
+    min-height: 78vh;
+    justify-content: center;
+    gap: 40px;
+    padding: 118px var(--pad-x) 56px;
+  }
+  .hero__gl { display: none; }
+  .hero__word { font-size: clamp(46px, 16.5vw, 150px); }
+  .hero__hint { display: none; }
+  .hero__lower { padding-top: 56px; }
+}
 @media (max-width: 820px) {
   .nav { display: none; }
   .burger { display: block; }
@@ -856,4 +934,15 @@ body.loaded .anim { opacity: 1; transform: none; }
   .reveal { opacity: 1; transform: none; }
   .anim { opacity: 1; transform: none; }
   .intro { display: none; }
+  .hero__stage { height: auto; }
+  .hero__pin {
+    position: relative;
+    height: auto;
+    min-height: 70vh;
+    justify-content: center;
+    gap: 34px;
+    padding: 120px var(--pad-x) 48px;
+  }
+  .hero__gl { display: none; }
+  .hero__hint { display: none; }
 }
