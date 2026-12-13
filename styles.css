@@ -313,7 +313,8 @@ body.loaded .anim { opacity: 1; transform: none; }
    --open — раскрытие фото-портала из-под слова. */
 .hero__pin {
   --p: 0;
-  --open: clamp(0, calc((var(--p) - 0.3) / 0.4), 1);
+  --open: clamp(0, calc((var(--p) - 0.2) / 0.58), 1);
+  --d: calc(var(--open) * 148vmax);
   position: sticky;
   top: 0;
   height: 100vh;
@@ -325,19 +326,8 @@ body.loaded .anim { opacity: 1; transform: none; }
   padding: 86px var(--pad-x) 26px;
   overflow: hidden;
   isolation: isolate;
-  background: var(--ink);
-}
-
-/* Зал фоном: первый экран не «чёрный», пока портал ещё закрыт */
-.hero__pin::before {
-  content: "";
-  position: absolute;
-  inset: -8%;
-  z-index: 0;
-  background: url("img/hall.jpg") 50% 45% / cover no-repeat;
-  filter: grayscale(0.72) contrast(1.05) brightness(0.42);
-  opacity: calc(0.9 - var(--open) * 0.9);
-  pointer-events: none;
+  background:
+    radial-gradient(120% 100% at 50% 38%, #26272c 0%, #1b1c21 44%, #131417 100%);
 }
 
 /* Фото зала, растущее кругом из-под букв */
@@ -348,9 +338,9 @@ body.loaded .anim { opacity: 1; transform: none; }
   background:
     url("img/hall.jpg") 50% 45% / cover no-repeat,
     radial-gradient(120% 90% at 50% 42%, #2a2b30 0%, #16171a 52%, #0b0b0c 100%);
-  filter: grayscale(0.62) contrast(1.03) brightness(0.8);
-  transform: scale(calc(1.14 - var(--open) * 0.14));
-  clip-path: circle(calc(var(--open) * 74vmax) at 50% 52%);
+  filter: grayscale(0.6) contrast(1.03) brightness(0.88);
+  transform: scale(calc(1.1 - var(--open) * 0.1));
+  clip-path: circle(calc(var(--d) / 2) at 50% 52%);
   will-change: clip-path, transform;
 }
 /* Медное кольцо по краю портала */
@@ -359,13 +349,13 @@ body.loaded .anim { opacity: 1; transform: none; }
   z-index: 1;
   left: 50%;
   top: 52%;
-  width: calc(var(--open) * 148vmax);
-  height: calc(var(--open) * 148vmax);
-  margin: calc(var(--open) * -74vmax) 0 0 calc(var(--open) * -74vmax);
-  border: 1px solid rgba(228, 101, 58, 0.62);
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  border: 1px solid rgba(228, 101, 58, 0.55);
   border-radius: 50%;
-  box-shadow: 0 0 70px rgba(228, 101, 58, 0.2), inset 0 0 70px rgba(228, 101, 58, 0.1);
-  opacity: calc(0.9 - var(--open) * 0.6);
+  box-shadow: 0 0 70px rgba(228, 101, 58, 0.18), inset 0 0 70px rgba(228, 101, 58, 0.09);
+  opacity: calc(0.12 + var(--open) * 0.78);
   pointer-events: none;
 }
 .hero__veil {
@@ -376,7 +366,7 @@ body.loaded .anim { opacity: 1; transform: none; }
   background:
     radial-gradient(140% 100% at 50% 50%, rgba(12,12,13,0) 26%, rgba(12,12,13,0.5) 70%, rgba(12,12,13,0.94) 100%),
     linear-gradient(180deg, rgba(12,12,13,0.88) 0%, rgba(12,12,13,0.42) 18%, rgba(12,12,13,0.12) 40%, rgba(12,12,13,0.22) 68%, var(--ink) 100%);
-  opacity: calc(0.18 + var(--open) * 0.82);
+  opacity: calc(0.14 + var(--open) * 0.5);
 }
 
 .hero__kicker {
@@ -471,22 +461,26 @@ body.loaded .anim { opacity: 1; transform: none; }
 .hero__chips { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .hchip {
   --a: clamp(0, calc((var(--p) - var(--t, 0.2)) / 0.07), 1);
-  --b: clamp(0, calc((0.66 - var(--p)) / 0.1), 1);
+  --b: 1;
   position: absolute;
   left: var(--x);
   top: var(--y);
-  padding: 8px 13px 9px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px 12px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 12.5px;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--paper);
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(228, 101, 58, 0.5);
   border-radius: var(--r-s);
-  background: rgba(12, 12, 13, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(18, 18, 21, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
   opacity: calc(var(--a) * var(--b));
   transform:
     translate(-50%, -50%)
@@ -494,10 +488,24 @@ body.loaded .anim { opacity: 1; transform: none; }
     scale(calc(0.94 + var(--a) * 0.06))
     rotate(var(--r, 0deg));
 }
+.hchip::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(228, 101, 58, 0.9);
+}
 .hchip.accent {
-  color: var(--accent);
-  border-color: rgba(228, 101, 58, 0.5);
-  background: rgba(228, 101, 58, 0.12);
+  color: #150f0c;
+  font-weight: 500;
+  border-color: transparent;
+  background: var(--accent);
+}
+.hchip.accent::before {
+  background: rgba(21, 15, 12, 0.5);
+  box-shadow: none;
 }
 @media (max-width: 1080px) { .hero__chips { display: none; } }
 
