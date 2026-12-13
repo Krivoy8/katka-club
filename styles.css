@@ -328,6 +328,18 @@ body.loaded .anim { opacity: 1; transform: none; }
   background: var(--ink);
 }
 
+/* Зал фоном: первый экран не «чёрный», пока портал ещё закрыт */
+.hero__pin::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  background: url("img/hall.jpg") 50% 45% / cover no-repeat;
+  filter: grayscale(0.72) contrast(1.05) brightness(0.42);
+  opacity: calc(0.9 - var(--open) * 0.9);
+  pointer-events: none;
+}
+
 /* Фото зала, растущее кругом из-под букв */
 .hero__photo {
   position: absolute;
@@ -533,6 +545,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   .hero__chips,
   .hero__cap,
   .hero__hint { display: none; }
+  .hero__pin::before { display: none; }
   .hero__veil {
     opacity: 1;
     background:
