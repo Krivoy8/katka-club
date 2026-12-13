@@ -72,14 +72,28 @@
     io.observe(el);
   });
 
-  /* Мобильное меню */
-  var menu = document.querySelector(".menu");
-  var openBtn = document.querySelector(".burger");
-  var closeBtn = document.querySelector(".menu__close");
-  if (openBtn && menu) openBtn.addEventListener("click", function () { menu.classList.add("on"); });
-  if (closeBtn && menu) closeBtn.addEventListener("click", function () { menu.classList.remove("on"); });
-  if (menu) menu.querySelectorAll("a").forEach(function (a) {
-    a.addEventListener("click", function () { menu.classList.remove("on"); });
+  /* Мобильное меню «Разделы» */
+  var menu = document.getElementById("menu");
+  var openBtn = document.getElementById("menuOpen");
+  var closeBtn = document.getElementById("menuClose");
+
+  function setMenu(on) {
+    if (!menu) return;
+    menu.classList.toggle("on", on);
+    menu.setAttribute("aria-hidden", on ? "false" : "true");
+    document.body.classList.toggle("menu-open", on);
+    if (openBtn) openBtn.setAttribute("aria-expanded", on ? "true" : "false");
+  }
+
+  if (openBtn) openBtn.addEventListener("click", function () { setMenu(true); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { setMenu(false); });
+  if (menu) {
+    menu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { setMenu(false); });
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setMenu(false);
   });
 
   /* Превью-картинка афиши, следящая за курсором (только точные указатели) */

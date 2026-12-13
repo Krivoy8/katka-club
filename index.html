@@ -47,19 +47,68 @@
       <a class="btn btn--accent" href="#booking">Забронировать
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
       </a>
-      <button class="burger" aria-label="Меню"><span></span></button>
+      <button class="menu-btn" id="menuOpen" aria-controls="menu" aria-expanded="false">
+        <span>Разделы</span>
+        <i aria-hidden="true"><b></b><b></b></i>
+      </button>
     </div>
   </div>
 </header>
 
-<div class="menu">
-  <button class="menu__close">закрыть ✕</button>
-  <a href="#about">Клуб</a>
-  <a href="#zones">Залы</a>
-  <a href="#kit">Комплектация</a>
-  <a href="#prices">Цены</a>
-  <a href="#promo">Акции</a>
-  <a href="#booking">Контакты</a>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__head">
+    <span class="label">Разделы</span>
+    <button class="menu__close" id="menuClose">закрыть ✕</button>
+  </div>
+
+  <nav class="menu__links">
+    <a href="#zones"><span class="label">01</span>Залы</a>
+    <a href="#prices"><span class="label">02</span>Цены</a>
+    <a href="#booking"><span class="label">03</span>Контакты</a>
+  </nav>
+
+  <div class="menu__more">
+    <details class="mfold">
+      <summary><span>О клубе</span><i aria-hidden="true"></i></summary>
+      <p>Новый компьютерный клуб в Киселёвске — 1 Мая, 9/2, вход с КБ. Большое помещение со свежим ремонтом, компании, пары и соло-игроки.</p>
+    </details>
+    <details class="mfold">
+      <summary><span>Комплектация</span><i aria-hidden="true"></i></summary>
+      <ul>
+        <li>10 игровых ПК · мощная периферия · игровые кресла</li>
+        <li>2 × PlayStation 5 · DualSense · большой экран</li>
+        <li>VIP-зона со своей PS5 и приватностью</li>
+        <li>Lounge: диваны, холодные напитки, свежая выпечка</li>
+      </ul>
+    </details>
+    <details class="mfold">
+      <summary><span>Акции</span><i aria-hidden="true"></i></summary>
+      <ul>
+        <li>«2 + 1» до 17:00 — третий час в подарок</li>
+        <li>Ночные сессии с 22:00 · от 3 человек, по записи</li>
+        <li>Абонемент «Катка+»: 30 часов за 7 500 ₽</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="menu__info">
+    <div class="menu__block">
+      <span class="label">Связь</span>
+      <a href="tel:+79089566606">8-908-956-6606</a>
+      <a href="https://t.me/+m5RTNraVU35mYTAy" rel="noopener" target="_blank">Telegram</a>
+      <a href="https://vk.ru/club236127335" rel="noopener" target="_blank">Группа в ВК</a>
+    </div>
+    <div class="menu__block">
+      <span class="label">Клуб</span>
+      <p>Киселёвск, ул. 1 Мая, 9/2 · вход с КБ</p>
+      <p>ежедневно 10:00–02:00</p>
+      <p class="accent">«2 + 1» до 17:00</p>
+    </div>
+  </div>
+
+  <a class="btn btn--accent menu__cta" href="#booking">Забронировать
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+  </a>
 </div>
 
 <main id="top">
@@ -379,7 +428,7 @@
   <!-- КОНТАКТЫ -->
   <section id="booking" class="wrap section-pad booking">
     <div class="reveal">
-      <span class="label">06 / контакты</span>
+      <span class="label"><span class="idx-num">06 / </span>контакты</span>
       <div class="booking__big" style="margin-top:22px">Залетай <span class="out">на катку</span></div>
     </div>
     <div class="booking__row">
