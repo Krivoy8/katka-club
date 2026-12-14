@@ -11,9 +11,11 @@
 <meta property="og:image" content="https://krivoy8.github.io/katka-club/img/hall.jpg">
 <meta property="og:url" content="https://krivoy8.github.io/katka-club/">
 <link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.className += " js";</script>
 <noscript><style>.anim{opacity:1!important;transform:none!important}.intro{display:none!important}body.intro-lock{overflow:auto!important}</style></noscript>
@@ -453,17 +455,9 @@
       <a class="footer__maplink mono" href="https://yandex.ru/maps/?text=Киселёвск, улица 1 Мая, 9/2" rel="noopener" target="_blank">открыть в Яндекс.Картах →</a>
     </div>
     <div class="footer__map">
-      <iframe
-        title="КАТКА на карте — Киселёвск, ул. 1 Мая, 9/2"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=86.6988%2C53.9762%2C86.7128%2C53.9818&amp;layer=mapnik"
-        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <div class="footer__pin" aria-hidden="true">
-        <svg class="footer__pin-ico" width="26" height="34" viewBox="0 0 26 34" fill="none">
-          <path d="M13 0C5.82 0 0 5.82 0 13c0 8.6 13 21 13 21s13-12.4 13-21C26 5.82 20.18 0 13 0Z" fill="var(--accent)"/>
-          <circle cx="13" cy="13" r="4.4" fill="#160806"/>
-        </svg>
-        <span class="footer__pin-tag mono">КАТКА</span>
-      </div>
+      <div id="clubMap" class="footer__map-canvas" role="application"
+           aria-label="Карта: клуб КАТКА, Киселёвск, ул. 1 Мая, 9/2"></div>
+      <noscript><a class="footer__mapfallback" href="https://www.openstreetmap.org/?mlat=53.9790085&amp;mlon=86.7057710#map=17/53.97901/86.70577" rel="noopener" target="_blank">Открыть карту в OpenStreetMap →</a></noscript>
     </div>
   </div>
 
@@ -473,6 +467,7 @@
   </div>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="script.js"></script>
 <script src="hero.js"></script>
 </body>

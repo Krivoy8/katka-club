@@ -1057,56 +1057,65 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   overflow: hidden;
   background: var(--surface);
 }
-.footer__map iframe {
-  width: 100%; height: 100%; border: 0; display: block;
-  filter: invert(1) hue-rotate(180deg) saturate(0.6) contrast(1.1) brightness(1.22);
+.footer__map-canvas { width: 100%; height: 100%; background: var(--surface); }
+
+/* Тёмная стилизация тайлов OpenStreetMap — только слой карты, метка остаётся яркой */
+.footer__map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.6) contrast(1.1) brightness(1.22); }
+.footer__map .leaflet-container {
+  background: var(--surface);
+  font-family: "Onest", sans-serif;
+  outline: none;
 }
-.footer__map::after {
-  content: "";
-  position: absolute; inset: 0;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  background: radial-gradient(130% 130% at 50% 45%, rgba(12,12,13,0) 42%, rgba(12,12,13,0.5) 100%);
+
+/* Контролы и подписи Leaflet в стиле сайта */
+.footer__map .leaflet-bar { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; box-shadow: none; }
+.footer__map .leaflet-bar a {
+  width: 30px; height: 30px; line-height: 30px;
+  background: rgba(20, 20, 22, 0.82); color: var(--paper);
+  border-bottom-color: var(--line); font-size: 17px;
 }
-/* Метка клуба поверх карты */
-.footer__pin {
-  position: absolute;
-  left: 50%; top: 50%;
-  z-index: 3;
+.footer__map .leaflet-bar a:hover,
+.footer__map .leaflet-bar a:focus { background: var(--accent); color: #160806; }
+.footer__map .leaflet-bar a.leaflet-disabled { background: rgba(20, 20, 22, 0.82); color: var(--faint); }
+.footer__map .leaflet-control-attribution {
+  background: rgba(12, 12, 13, 0.66); color: var(--muted);
+  font-size: 10px; line-height: 1.4; padding: 2px 7px; border-radius: 7px 0 0 0;
+}
+.footer__map .leaflet-control-attribution a { color: var(--paper); }
+.footer__map .leaflet-control-zoom { margin: 12px; }
+
+/* Фирменная метка клуба — привязана к координатам адреса (не к центру карты) */
+.club-pin-wrap { background: transparent; border: 0; }
+.club-pin-wrap .club-pin {
+  position: absolute; left: 0; top: 0;
   display: flex; align-items: flex-end; gap: 9px;
-  transform: translate(-13px, -34px); /* остриё булавки — ровно в центре карты (на клубе) */
-  pointer-events: none;
+  transform: translate(-13px, -34px); /* остриё булавки — на самой точке клуба */
 }
-.footer__pin::after {
-  content: "";
-  position: absolute;
-  left: 13px; top: 34px;
-  width: 15px; height: 15px;
-  margin: -7.5px 0 0 -7.5px;
-  border-radius: 50%;
-  border: 1px solid var(--accent);
+.club-pin::after {
+  content: ""; position: absolute; left: 13px; top: 34px;
+  width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px;
+  border-radius: 50%; border: 1px solid var(--accent);
   background: rgba(228, 101, 58, 0.22);
   animation: pin-pulse 2.8s var(--ease) infinite;
 }
-.footer__pin-ico {
-  display: block;
-  position: relative; z-index: 2;
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55));
-}
-.footer__pin-tag {
-  margin-bottom: 2px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #160806;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+.club-pin__ico { display: block; position: relative; z-index: 2; filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55)); }
+.club-pin__tag {
+  margin-bottom: 2px; padding: 4px 9px; border-radius: 999px;
+  background: var(--accent); color: #160806;
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); white-space: nowrap;
 }
 @keyframes pin-pulse {
   0%, 100% { transform: scale(0.6); opacity: 0.9; }
   55% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Ссылка-фолбэк, если Leaflet не загрузился или JS выключен */
+.footer__mapfallback {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-items: center;
+  color: var(--paper); font-size: 14px;
+  text-decoration: underline; text-underline-offset: 4px;
 }
 
 .footer__bottom {
@@ -1208,8 +1217,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   .booking__cta { margin-top: 14px; gap: 10px; }
   .booking__row > p { display: none; }
 
-  .footer__map { margin-top: 24px; }
-  .footer__map iframe { height: 240px; }
+  .footer__map { margin-top: 24px; height: 240px; }
   .footer__grid { grid-template-columns: 1fr; gap: 14px; padding: 24px 0 18px; }
   .footer__grid > div:nth-child(2),
   .footer__grid > div:nth-child(3) { display: none; }

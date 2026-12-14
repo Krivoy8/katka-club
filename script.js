@@ -140,4 +140,51 @@
     var txt = live.querySelector("[data-live]");
     if (txt) txt.textContent = isOpen ? "Открыто до 02:00" : "Откроемся в 10:00";
   }
+
+  /* ---- Карта клуба (Leaflet). Метка привязана к реальным координатам ---- */
+  (function () {
+    var el = document.getElementById("clubMap");
+    if (!el || !window.L) return;
+
+    var CLUB = [53.9790085, 86.7057710]; // ул. 1 Мая, 9/2 — вход с КБ
+
+    var map = L.map(el, {
+      zoomControl: true,
+      scrollWheelZoom: false, // колесо мыши не перехватывает прокрутку страницы
+      attributionControl: true
+    });
+    map.fitBounds([[53.9762, 86.6988], [53.9818, 86.7128]]); // тот же охват, что был у встраиваемой карты
+    if (map.zoomControl) map.zoomControl.setPosition("topright");
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+
+    var icon = L.divIcon({
+      className: "club-pin-wrap",
+      html: '<span class="club-pin">' +
+              '<svg class="club-pin__ico" width="26" height="34" viewBox="0 0 26 34" fill="none" aria-hidden="true">' +
+                '<path d="M13 0C5.82 0 0 5.82 0 13c0 8.6 13 21 13 21s13-12.4 13-21C26 5.82 20.18 0 13 0Z" fill="#e4653a"/>' +
+                '<circle cx="13" cy="13" r="4.4" fill="#160806"/>' +
+              '</svg>' +
+              '<span class="club-pin__tag">КАТКА</span>' +
+            '</span>',
+      iconSize: [0, 0],
+      iconAnchor: [0, 0]
+    });
+    L.marker(CLUB, { icon: icon, keyboard: false, alt: "КАТКА — Киселёвск, ул. 1 Мая, 9/2" }).addTo(map);
+    if (map.attributionControl) map.attributionControl.setPrefix("");
+
+    // корректный расчёт размеров, когда секция реально показана
+    var refresh = function () { map.invalidateSize(); };
+    window.addEventListener("load", refresh);
+    window.addEventListener("resize", refresh);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { refresh(); io.disconnect(); } });
+      });
+      io.observe(el);
+    }
+  })();
 })();
