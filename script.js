@@ -7,6 +7,7 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var seen = false;
   try { seen = window.sessionStorage.getItem("katka-intro") === "1"; } catch (e) {}
+  if (!seen && !reduce) document.documentElement.classList.add("first-visit");
 
   function enterClub() {
     document.body.classList.remove("intro-lock");
