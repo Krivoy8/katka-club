@@ -334,11 +334,10 @@ body.loaded .anim { opacity: 1; transform: none; }
   height: 100vh;
   height: 100svh;
   display: grid;
-  grid-template-rows: auto auto 1fr;
-  align-items: start;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
   justify-items: center;
-  row-gap: clamp(12px, 2.2vh, 28px);
-  padding: 68px var(--pad-x) 18px;
+  padding: 86px var(--pad-x) 26px;
   overflow: hidden;
   isolation: isolate;
   background:
@@ -439,12 +438,10 @@ body.loaded .anim { opacity: 1; transform: none; }
 .hero__hint {
   position: relative;
   z-index: 3;
-  align-self: end;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding-bottom: 8px;
   opacity: calc(1 - var(--open) * 1.7);
 }
 
@@ -556,10 +553,13 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   .hero__pin {
     position: relative;
     height: auto;
-    min-height: 100svh;
-    padding: 96px var(--pad-x) 56px;
-    row-gap: 18px;
+    min-height: 0;
+    padding: 88px var(--pad-x) 46px;
+    grid-template-rows: auto auto;
+    row-gap: 16px;
+    align-content: start;
   }
+  .hero__center { align-self: start; gap: 10px; }
   .hero__photo {
     inset: -10%;
     opacity: 0.78;
