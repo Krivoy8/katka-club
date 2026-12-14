@@ -426,20 +426,20 @@ body.loaded .anim { opacity: 1; transform: none; }
   pointer-events: none;
   opacity: 0;
 }
-.first-visit body.loaded .hero__word::before {
+.glitch-play .hero__word::before {
   color: var(--accent);
   text-shadow: 2px 0 0 rgba(228, 101, 58, 0.55);
   mix-blend-mode: screen;
-  animation: gSlice1 1s steps(2, end) 0.15s both;
+  animation: gSlice1 1s steps(2, end) 0.05s both;
 }
-.first-visit body.loaded .hero__word::after {
+.glitch-play .hero__word::after {
   color: #d7dfdf;
   text-shadow: -2px 0 0 rgba(160, 210, 210, 0.3);
   mix-blend-mode: screen;
-  animation: gSlice2 1s steps(2, end) 0.15s both;
+  animation: gSlice2 1s steps(2, end) 0.05s both;
 }
-.first-visit body.loaded .hero__word {
-  animation: gJitter 1s steps(2, end) 0.15s both;
+.glitch-play .hero__word {
+  animation: gJitter 1s steps(2, end) 0.05s both;
 }
 .hero__scan {
   position: absolute;
@@ -448,8 +448,8 @@ body.loaded .anim { opacity: 1; transform: none; }
   background: linear-gradient(180deg, transparent, rgba(228,101,58,.22), rgba(244,241,234,.1), transparent);
   opacity: 0; pointer-events: none; mix-blend-mode: screen; z-index: 2;
 }
-.first-visit body.loaded .hero__scan { animation: gScan 1s linear 0.15s both; }
-.first-visit body.loaded .hero__sub { animation: gSub 1s steps(2, end) 0.15s both; }
+.glitch-play .hero__scan { animation: gScan 1s linear 0.05s both; }
+.glitch-play .hero__sub { animation: gSub 1s steps(2, end) 0.05s both; }
 
 @keyframes gJitter {
   0%,100% { transform: none; filter: none; }

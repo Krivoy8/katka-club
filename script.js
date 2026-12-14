@@ -12,6 +12,13 @@
   function enterClub() {
     document.body.classList.remove("intro-lock");
     document.body.classList.add("loaded");
+    // Глитч на первом заходе — запускаем после того, как интро ушло
+    if (document.documentElement.classList.contains("first-visit")) {
+      var delay = (intro && !reduce && !seen) ? 620 : 120;
+      window.setTimeout(function () {
+        document.documentElement.classList.add("glitch-play");
+      }, delay);
+    }
     try { window.sessionStorage.setItem("katka-intro", "1"); } catch (e) {}
   }
 
