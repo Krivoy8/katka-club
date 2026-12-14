@@ -47,9 +47,8 @@
       <a class="btn btn--accent" href="#booking">Забронировать
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
       </a>
-      <button class="menu-btn" id="menuOpen" aria-controls="menu" aria-expanded="false">
-        <span>Разделы</span>
-        <i aria-hidden="true"><b></b><b></b></i>
+      <button class="menu-btn" id="menuOpen" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
+        <i aria-hidden="true"><b></b><b></b><b></b></i>
       </button>
     </div>
   </div>
@@ -57,39 +56,18 @@
 
 <div class="menu" id="menu" aria-hidden="true">
   <div class="menu__head">
-    <span class="label">Разделы</span>
+    <span class="label">Меню</span>
     <button class="menu__close" id="menuClose">закрыть ✕</button>
   </div>
 
   <nav class="menu__links">
-    <a href="#zones"><span class="label">01</span>Залы</a>
-    <a href="#prices"><span class="label">02</span>Цены</a>
-    <a href="#booking"><span class="label">03</span>Контакты</a>
+    <a href="#about"><span class="label">01</span>О клубе</a>
+    <a href="#zones"><span class="label">02</span>Залы</a>
+    <a href="#kit"><span class="label">03</span>Комплектация</a>
+    <a href="#prices"><span class="label">04</span>Цены</a>
+    <a href="#promo"><span class="label">05</span>Акции</a>
+    <a href="#booking"><span class="label">06</span>Контакты</a>
   </nav>
-
-  <div class="menu__more">
-    <details class="mfold">
-      <summary><span>О клубе</span><i aria-hidden="true"></i></summary>
-      <p>Новый компьютерный клуб в Киселёвске — 1 Мая, 9/2, вход с КБ. Большое помещение со свежим ремонтом, компании, пары и соло-игроки.</p>
-    </details>
-    <details class="mfold">
-      <summary><span>Комплектация</span><i aria-hidden="true"></i></summary>
-      <ul>
-        <li>10 игровых ПК · мощная периферия · игровые кресла</li>
-        <li>2 × PlayStation 5 · DualSense · большой экран</li>
-        <li>VIP-зона со своей PS5 и приватностью</li>
-        <li>Lounge: диваны, холодные напитки, свежая выпечка</li>
-      </ul>
-    </details>
-    <details class="mfold">
-      <summary><span>Акции</span><i aria-hidden="true"></i></summary>
-      <ul>
-        <li>«2 + 1» до 17:00 — третий час в подарок</li>
-        <li>Ночные сессии с 22:00 · от 3 человек, по записи</li>
-        <li>Абонемент «Катка+»: 30 часов за 7 500 ₽</li>
-      </ul>
-    </details>
-  </div>
 
   <div class="menu__info">
     <div class="menu__block">
@@ -100,9 +78,8 @@
     </div>
     <div class="menu__block">
       <span class="label">Клуб</span>
-      <p>Киселёвск, ул. 1 Мая, 9/2 · вход с КБ</p>
+      <p>Киселёвск, ул. 1 Мая, 9/2</p>
       <p>ежедневно 10:00–02:00</p>
-      <p class="accent">«2 + 1» до 17:00</p>
     </div>
   </div>
 

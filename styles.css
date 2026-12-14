@@ -286,16 +286,14 @@ body.loaded .anim { opacity: 1; transform: none; }
 .btn--accent:hover { background: #f0744a; border-color: #f0744a; color: #160806; }
 .btn svg { width: 14px; height: 14px; }
 
-/* Кнопка «Разделы» — только на мобильных */
+/* Кнопка-бургер — только на мобильных */
 .menu-btn {
   display: none;
   align-items: center;
-  gap: 10px;
-  padding: 9px 13px 10px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   color: var(--paper);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-s);
@@ -307,8 +305,8 @@ body.loaded .anim { opacity: 1; transform: none; }
 .menu-btn i {
   position: relative;
   display: block;
-  width: 13px;
-  height: 9px;
+  width: 18px;
+  height: 12px;
 }
 .menu-btn i b {
   position: absolute;
@@ -317,8 +315,9 @@ body.loaded .anim { opacity: 1; transform: none; }
   width: 100%;
   background: currentColor;
 }
-.menu-btn i b:first-child { top: 0; }
-.menu-btn i b:last-child { bottom: 0; width: 8px; }
+.menu-btn i b:nth-child(1) { top: 0; }
+.menu-btn i b:nth-child(2) { top: 5.5px; width: 12px; }
+.menu-btn i b:nth-child(3) { bottom: 0; }
 
 /* ---------- HERO: слово, чипы, фото-портал ---------- */
 .hero { position: relative; }
@@ -1018,39 +1017,94 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   .menu-btn { display: inline-flex; }
   .head-right .btn { display: none; }
   .menu-open { overflow: hidden; }
-  /* На телефоне оставляем только главное, остальное — в меню «Разделы» */
+  /* Компактная мобильная версия: только главное; скрытые открываются по ссылке из меню */
   #about, #kit, #promo { display: none; }
+  #about:target, #kit:target, #promo:target { display: block; }
   .shead .idx { display: none; }
   .idx-num { display: none; }
-  .footer__grid { grid-template-columns: 1fr; gap: 26px; }
+  .section-pad { padding-top: 34px; padding-bottom: 40px; }
+  .shead { gap: 10px; margin-bottom: 20px; }
+  .shead h2 { font-size: clamp(28px, 8.8vw, 42px); }
+  .desc { font-size: 14px; line-height: 1.5; }
+
+  .hero__lower { padding-top: 22px; gap: 20px; padding-bottom: 28px; }
+  .hero__lead { grid-template-columns: 1fr; gap: 0; }
+  .hero__lead p { font-size: 14px; line-height: 1.55; }
+  .hero__lead p:nth-child(2) { display: none; }
+  .ticker { display: none; }
+  .stat { padding: 12px 0 12px 14px; }
+  .stat .n { font-size: 24px; margin-bottom: 4px; }
+  .stat .t { font-size: 10px; line-height: 1.35; }
+
+  /* Залы: 2 колонки для 2-й и 3-й карточки, компактнее */
+  .zones { gap: 0; }
+  .zone { padding: 18px 0; }
+  .zone--a, .zone--b { grid-template-columns: 1fr; min-height: 0; gap: 0; }
+  .zone--b .zone__media { order: 0; }
+  .zone__media img { min-height: 0; aspect-ratio: 4 / 3; max-height: 220px; }
+  .zone__body { padding: 14px 0 0; gap: 8px; min-height: 0; }
+  .zone__body h3 { font-size: 24px; }
+  .zone__body p { max-width: none; font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .zone__body .label { margin-bottom: 10px; }
+  .spec-list { display: none; }
+  /* две нижние карточки в два столбца */
+  .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .zones > .zone:first-child { grid-column: 1 / -1; }
+  .zones > .zone:not(:first-child) { grid-template-columns: 1fr; }
+  .zones > .zone:not(:first-child) .zone__media img { aspect-ratio: 1 / 1; max-height: none; }
+  .zones > .zone:not(:first-child) .zone__body p { -webkit-line-clamp: 3; }
+  .zones > .zone:nth-child(2) { border-bottom: 0; }
+  .zones > .zone:nth-child(3) { border-top: 1px solid var(--line); }
+
+  .price-wrap { gap: 22px; }
+  .price-head, .price-row { grid-template-columns: 1fr auto; gap: 8px; padding: 12px 0; }
+  .price-head .label:nth-child(2),
+  .price-row > div:nth-child(2) { display: none; }
+  .price-row .name { font-size: 15px; }
+  .price-row .note { font-size: 11px; margin-top: 4px; }
+  .price-row .amount { font-size: 17px; }
+  .price-note { margin-top: 8px; font-size: 11px; line-height: 1.5; }
+  .pass { padding: 22px 18px; }
+  .pass h3 { font-size: 24px; margin: 10px 0 16px; }
+  .pass .p { font-size: 26px; margin-bottom: 18px; }
+  .pass li { padding: 9px 0; font-size: 13px; }
+
+  .booking__big { font-size: clamp(38px, 12.5vw, 76px); margin-bottom: 10px; }
+  .booking__row { grid-template-columns: 1fr; padding: 12px 0; gap: 14px; align-items: start; }
+  .booking__contacts { gap: 12px; }
+  .booking__contacts .line { gap: 16px; padding-bottom: 10px; }
+  .booking__contacts .line span:last-child { font-size: 12px; }
+  .booking__cta { margin-top: 14px; gap: 10px; }
+  .booking__row > p { display: none; }
+
+  .footer__map { margin-top: 24px; }
+  .footer__map iframe { height: 240px; }
+  .footer__grid { grid-template-columns: 1fr; gap: 14px; padding: 24px 0 18px; }
   .footer__grid > div:nth-child(2),
   .footer__grid > div:nth-child(3) { display: none; }
-  .zone--a, .zone--b { grid-template-columns: 1fr; }
-  .zone--b .zone__media { order: 0; }
-  .hero__lead { grid-template-columns: 1fr; }
-  .event { grid-template-columns: 90px 1fr 46px; }
-  .event__prize { display: none; }
-  .booking__row { grid-template-columns: 1fr; }
+  .footer__brand { font-size: 30px; }
+  .footer__meta { margin-top: 10px; font-size: 13px; line-height: 1.7; }
+  .footer__bottom { padding: 14px 0 24px; gap: 8px; }
   #preview { display: none; }
 }
 @media (max-width: 520px) {
-  .rig__head, .rig__row { grid-template-columns: 1fr 1fr; }
-  .rig__cell { display: none; }
+  .hero__stats { grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .stat { padding: 12px 0 12px 14px; }
+  .stat .n { font-size: 24px; }
   .live b { display: none; }
-  .footer__grid { grid-template-columns: 1fr; }
-  .price-row { grid-template-columns: 1fr; gap: 6px; }
-  .price-row > div:nth-child(3) { display: none; }
-  .price-row .amount { text-align: left; }
-  .booking__big { font-size: clamp(40px, 13vw, 90px); }
+  .price-head, .price-row { grid-template-columns: 1fr auto; gap: 6px; }
+  .price-row .amount { text-align: right; }
+  .booking__big { font-size: clamp(38px, 13vw, 90px); }
+  .menu__info { grid-template-columns: 1fr; gap: 14px; }
 }
 
-/* Мобильное меню «Разделы» */
+/* Мобильное меню */
 .menu {
   position: fixed; inset: 0; z-index: 600;
   background: var(--ink);
   display: flex; flex-direction: column;
-  gap: clamp(24px, 5vw, 38px);
-  padding: 16px var(--pad-x) 34px;
+  gap: 22px;
+  padding: 16px var(--pad-x) 28px;
   overflow-y: auto;
   overscroll-behavior: contain;
   transform: translateY(-100%);
@@ -1060,69 +1114,38 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
 .menu.on { transform: none; visibility: visible; transition: transform 0.6s var(--ease), visibility 0s; }
 .menu__head {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; height: 52px; flex: none;
+  gap: 16px; min-height: 52px; flex: none;
 }
 .menu__links { display: flex; flex-direction: column; }
 .menu__links a {
   display: flex; align-items: baseline; gap: 14px;
   font-family: "Unbounded", sans-serif;
-  font-size: clamp(24px, 7.6vw, 40px);
+  font-size: clamp(22px, 7vw, 36px);
   font-weight: 600;
   letter-spacing: -0.03em;
-  padding: 11px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
   transition: color 0.3s;
 }
 .menu__links a:hover { color: var(--accent); }
-.menu__links a .label { color: var(--muted); }
-.menu__more { display: flex; flex-direction: column; }
-.mfold { border-bottom: 1px solid var(--line); }
-.mfold summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 13px 0;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  cursor: pointer;
-  list-style: none;
-}
-.mfold summary::-webkit-details-marker { display: none; }
-.mfold summary i { position: relative; flex: none; width: 10px; height: 10px; }
-.mfold summary i::before,
-.mfold summary i::after {
-  content: ""; position: absolute; background: var(--accent);
-}
-.mfold summary i::before { left: 0; top: 4.5px; width: 10px; height: 1px; }
-.mfold summary i::after { top: 0; left: 4.5px; height: 10px; width: 1px; transition: transform 0.3s var(--ease); }
-.mfold[open] summary { color: var(--paper); }
-.mfold[open] summary i::after { transform: rotate(90deg); }
-.mfold p, .mfold li {
-  margin: 0 0 10px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: rgba(244, 241, 234, 0.72);
-}
-.mfold ul { list-style: none; margin: 0 0 14px; padding: 0; }
+.menu__links a .label { color: var(--muted); min-width: 22px; }
 .menu__info {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 26px;
-  padding-top: 4px;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  padding-top: 6px;
 }
-.menu__block .label { display: block; margin-bottom: 12px; }
+.menu__block .label { display: block; margin-bottom: 10px; }
 .menu__block a,
 .menu__block p {
   display: block;
-  margin: 0 0 9px;
-  font-size: 15px;
+  margin: 0 0 8px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--paper);
   opacity: 0.8;
 }
 .menu__block a:hover { opacity: 1; color: var(--accent); }
-.menu__block p.accent { color: var(--accent); opacity: 1; }
 .menu__cta {
   justify-content: center;
   width: 100%;
