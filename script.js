@@ -29,7 +29,12 @@
     document.body.classList.add("intro-lock");
     var num = intro.querySelector(".intro__num");
     var fill = intro.querySelector(".intro__bar i");
+    var word = intro.querySelector(".intro__word");
     var DUR = 1150, t0 = null, done = false;
+    var chars = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ0123456789#%*+";
+    var targetWord = (word && (word.getAttribute("data-text") || word.textContent.trim())) || "КАТКА";
+    var scrambleStart = null;
+    var scrambleDur = 900;
 
     var finish = function () {
       if (done) return;
@@ -45,9 +50,24 @@
       if (t0 === null) t0 = t;
       var p = Math.min(1, (t - t0) / DUR);
       var e = 1 - Math.pow(1 - p, 3); // easeOutCubic
+
+      // decode/scramble слова "КАТКА" (вариант 4)
+      if (word) {
+        if (!scrambleStart) scrambleStart = t;
+        var sp = Math.min(1, (t - scrambleStart) / scrambleDur);
+        var out = "";
+        for (var i = 0; i < targetWord.length; i++) {
+          var reveal = sp * targetWord.length - i;
+          if (reveal > 0.8) out += targetWord.charAt(i);
+          else out += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        word.textContent = (sp >= 1) ? targetWord : out;
+        if (sp >= 1 && !word.classList.contains("is-hit")) word.classList.add("is-hit");
+      }
+
       if (num) num.textContent = ("00" + Math.round(e * 100)).slice(-3);
       if (fill) fill.style.width = (e * 100) + "%";
-      if (p < 1) window.requestAnimationFrame(step); else finish();
+      if (p < 1) window.requestAnimationFrame(step); else { if (word) word.textContent = targetWord; finish(); }
     };
 
     window.requestAnimationFrame(step);
