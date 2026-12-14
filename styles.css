@@ -1192,7 +1192,6 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   .footer__brand { font-size: 30px; }
   .footer__meta { margin-top: 10px; font-size: 13px; line-height: 1.7; }
   .footer__bottom { padding: 14px 0 24px; gap: 8px; }
-  #preview { display: none; }
 }
 @media (max-width: 520px) {
   .hero__stats { grid-template-columns: 1fr 1fr; gap: 0 14px; }
