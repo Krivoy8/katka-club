@@ -124,31 +124,7 @@
     if (e.key === "Escape") setMenu(false);
   });
 
-  /* Превью-картинка афиши, следящая за курсором (только точные указатели) */
-  var preview = document.getElementById("preview");
-  var fine = window.matchMedia("(pointer: fine)").matches;
-  if (preview && fine) {
-    var pImg = preview.querySelector("img");
-    var rows = document.querySelectorAll(".event[data-preview]");
-    var raf = null, mx = 0, my = 0;
-    var place = function () {
-      preview.style.left = mx + "px";
-      preview.style.top = my + "px";
-      raf = null;
-    };
-    rows.forEach(function (row) {
-      row.addEventListener("mouseenter", function () {
-        pImg.src = row.getAttribute("data-preview");
-        preview.classList.add("on");
-      });
-      row.addEventListener("mouseleave", function () { preview.classList.remove("on"); });
-    });
-    window.addEventListener("mousemove", function (e) {
-      mx = e.clientX + 24;
-      my = e.clientY;
-      if (!raf) raf = requestAnimationFrame(place);
-    });
-  }
+
 
   /* Год в футере */
   var y = document.querySelector("[data-year]");
